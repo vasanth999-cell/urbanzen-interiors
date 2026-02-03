@@ -1,0 +1,9 @@
+import React from 'react';
+import QuotationForm from '../components/QuotationForm';
+
+const CreateQuotation = () => {
+  const handleSave = () => alert('Quotation saved!');
+  return <QuotationForm onSave={handleSave} />;
+};
+
+export default CreateQuotation;

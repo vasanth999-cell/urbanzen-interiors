@@ -1,0 +1,40 @@
+import React from 'react';
+
+const ItemTable = ({ items, setItems, categories }) => {
+  const addItem = () => setItems([...items, { name: '', category: '', quantity: 1, unitPrice: 0, total: 0 }]);
+  const updateItem = (index, field, value) => {
+    const newItems = [...items];
+    newItems[index][field] = value;
+    if (field === 'quantity' || field === 'unitPrice') newItems[index].total = newItems[index].quantity * newItems[index].unitPrice;
+    setItems(newItems);
+  };
+
+  return (
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th><th>Category</th><th>Quantity</th><th>Unit Price</th><th>Total</th><th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {items.map((item, index) => (
+          <tr key={index}>
+            <td><input value={item.name} onChange={(e) => updateItem(index, 'name', e.target.value)} /></td>
+            <td>
+              <select value={item.category} onChange={(e) => updateItem(index, 'category', e.target.value)}>
+                {categories.map(cat => <option key={cat._id} value={cat.name}>{cat.name}</option>)}
+              </select>
+            </td>
+            <td><input type="number" value={item.quantity} onChange={(e) => updateItem(index, 'quantity', parseInt(e.target.value))} /></td>
+            <td><input type="number" value={item.unitPrice} onChange={(e) => updateItem(index, 'unitPrice', parseFloat(e.target.value))} /></td>
+            <td>₹{item.total}</td>
+            <td><button onClick={() => setItems(items.filter((_, i) => i !== index))}>Delete</button></td>
+          </tr>
+        ))}
+      </tbody>
+      <button onClick={addItem}>Add Item</button>
+    </table>
+  );
+};
+
+export default ItemTable;

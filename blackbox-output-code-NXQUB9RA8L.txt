@@ -1,0 +1,52 @@
+urbanzen-interiors-quotation/
+│
+├── frontend/
+│   ├── public/
+│   │   ├── index.html
+│   │   └── favicon.ico
+│   ├── src/
+│   │   ├── components/
+│   │   │   ├── QuotationForm.jsx
+│   │   │   ├── QuotationList.jsx
+│   │   │   ├── QuotationPreview.jsx
+│   │   │   ├── ItemTable.jsx
+│   │   │   ├── Header.jsx
+│   │   │   └── Sidebar.jsx
+│   │   ├── pages/
+│   │   │   ├── Dashboard.jsx
+│   │   │   ├── CreateQuotation.jsx
+│   │   │   └── Admin.jsx
+│   │   ├── services/
+│   │   │   └── api.js
+│   │   ├── styles/
+│   │   │   ├── App.css
+│   │   │   └── print.css
+│   │   ├── utils/
+│   │   │   └── numberToWords.js
+│   │   ├── App.jsx
+│   │   ├── index.js
+│   │   └── context/AuthContext.jsx
+│   └── package.json
+│
+├── backend/
+│   ├── controllers/
+│   │   ├── quotationController.js
+│   │   ├── categoryController.js
+│   │   └── itemController.js
+│   ├── routes/
+│   │   ├── quotations.js
+│   │   ├── categories.js
+│   │   └── items.js
+│   ├── models/
+│   │   ├── Quotation.js
+│   │   ├── Category.js
+│   │   └── Item.js
+│   ├── middleware/
+│   │   └── auth.js
+│   ├── server.js
+│   └── package.json
+│
+├── .env.example
+├── README.md
+├── .gitignore
+└── LICENSE

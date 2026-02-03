@@ -1,0 +1,38 @@
+import React, { useState, useEffect } from 'react';
+import axios from 'axios';
+import ItemTable from './ItemTable';
+
+const QuotationForm = ({ onSave }) => {
+  const [form, setForm] = useState({ clientName: '', projectName: '', items: [] });
+  const [categories, setCategories] = useState([]);
+
+  useEffect(() => {
+    axios.get('/api/categories').then(res => setCategories(res.data));
+  }, []);
+
+  const calculateTotals = (items) => {
+    const subtotal = items.reduce((sum, item) => sum + item.total, 0);
+    const gst = 18;
+    const grandTotal = subtotal * (1 + gst / 100);
+    return { subtotal, gst, grandTotal };
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    const { subtotal, gst, grandTotal } = calculateTotals(form.items);
+    const quotation = { ...form, subtotal, gst, grandTotal };
+    await axios.post('/api/quotations', quotation);
+    onSave();
+  };
+
+  return (
+    <form onSubmit={handleSubmit}>
+      <input type="text" placeholder="Client Name" onChange={(e) => setForm({ ...form, clientName: e.target.value })} />
+      <input type="text" placeholder="Project Name" onChange={(e) => setForm({ ...form, projectName: e.target.value })} />
+      <ItemTable items={form.items} setItems={(items) => setForm({ ...form, items })} categories={categories} />
+      <button type="submit">Save Quotation</button>
+    </form>
+  );
+};
+
+export default QuotationForm;

@@ -1,0 +1,39 @@
+import React from 'react';
+import jsPDF from 'jspdf';
+
+const QuotationPreview = ({ quotation }) => {
+  const generatePDF = () => {
+    const doc = new jsPDF();
+    doc.setFontSize(20);
+    doc.text('URBANZEN INTERIORS', 20, 20);
+    doc.setFontSize(12);
+    doc.text(`Quotation: ${quotation.quotationNumber}`, 20, 40);
+    // Add more layout for A4, watermark, signature, etc.
+    doc.save('quotation.pdf');
+  };
+
+  return (
+    <div className="preview">
+      <h1>URBANZEN INTERIORS</h1>
+      <p>Client: {quotation.clientName}</p>
+      <p>Project: {quotation.projectName}</p>
+      <table>
+        {/* Itemized table */}
+      </table>
+      <p>Subtotal: ₹{quotation.subtotal}</p>
+      <p>GST (18%): ₹{(quotation.subtotal * 0.18).toFixed(2)}</p>
+      <p>Grand Total: ₹{quotation.grandTotal}</p>
+      <p>Amount in Words: {quotation.amountInWords}</p>
+      <div className="watermark">URBANZEN INTERIORS</div>
+      <div className="signature">
+        <p>Authorized Signature</p>
+        <p>Naveen</p>
+        <p>Authorized Signatory</p>
+      </div>
+      <button onClick={generatePDF}>Download PDF</button>
+      <button onClick={() => window.print()}>Print</button>
+    </div>
+  );
+};
+
+export default QuotationPreview;
